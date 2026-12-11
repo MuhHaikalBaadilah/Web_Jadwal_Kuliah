@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KampusLink - Kelas Akademik</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Banner unduh aplikasi -->
+  <div class="app-banner" id="appBanner">
+    <div class="app-banner__links">
+      <a href="#">Unduh versi iOS</a>
+      <a href="#">Unduh versi Android</a>
+    </div>
+    <button class="app-banner__close" id="closeBanner" aria-label="Tutup banner">&times;</button>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__brand">
+      <div class="logo">🎓<span>KampusLink</span></div>
+      <div class="campus">
+        <strong>Universitas Contoh Nusantara</strong>
+        <small>Kota Contoh</small>
+      </div>
+    </div>
+
+    <nav class="header__nav" aria-label="Menu utama">
+      <a href="#" class="nav-item active"><span>🏠</span> Beranda</a>
+      <a href="#" class="nav-item"><span>📰</span> Timeline &amp; Berita</a>
+      <a href="#" class="nav-item"><span>💬</span> Obrolan</a>
+      <a href="#" class="nav-item"><span>🚀</span> Jelajah</a>
+      <a href="#" class="nav-icon" aria-label="Bantuan">❓</a>
+      <a href="#" class="nav-icon" aria-label="Tugas">📝</a>
+      <a href="#" class="nav-icon" aria-label="Peringkat">🏆</a>
+      <a href="#" class="nav-icon" aria-label="Notifikasi">🔔</a>
+    </nav>
+
+    <div class="header__profile">
+      <div class="avatar" aria-hidden="true">👤</div>
+      <div class="profile-info">
+        <strong>BUDI SANTOSO</strong>
+        <small>Mahasiswa</small>
+      </div>
+      <span class="chev">⌄</span>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- Kolom kiri -->
+    <aside class="sidebar">
+
+      <section class="card" id="weekCard">
+        <div class="card__head">
+          <h2>Jadwal Minggu Ini</h2>
+          <span class="today-label" id="todayLabel"></span>
+        </div>
+        <div class="week" id="weekStrip"></div>
+        <div class="day-list" id="dayList"></div>
+      </section>
+
+      <section class="card">
+        <div class="card__head card__head--left">
+          <h2>Perlu Dikerjakan</h2>
+          <span class="badge" id="taskCount">0</span>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+
+    </aside>
+
+    <!-- Kolom kanan -->
+    <section class="content card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="akademik" role="tab">Kelas Akademik</button>
+        <button class="tab" data-tab="personal" role="tab">Kelas Personal</button>
+      </div>
+
+      <div class="content__body" id="tabAkademik">
+        <h1>Kelas Akademik</h1>
+        <p class="subtitle" id="subtitle"></p>
+
+        <div class="filters">
+          <div class="search">
+            <input type="text" id="searchInput" placeholder="Cari berdasarkan mata kuliah, kode kelas, atau nama dosen">
+            <span class="search__icon">🔍</span>
+          </div>
+          <select id="periodSelect" aria-label="Periode">
+            <option value="2026 Ganjil">2026 Ganjil</option>
+            <option value="2026 Genap">2026 Genap</option>
+          </select>
+        </div>
+
+        <div class="class-grid" id="classGrid"></div>
+      </div>
+
+      <div class="content__body" id="tabPersonal" hidden>
+        <h1>Kelas Personal</h1>
+        <p class="subtitle">Belum ada kelas personal. Kelas yang Anda buat sendiri akan tampil di sini.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div class="toast__icon">📋</div>
+    <p>Selesaikan aktivitas, kumpulkan poin, dan raih posisi puncak di leaderboard!</p>
+    <button id="closeToast" aria-label="Tutup">⌄</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
